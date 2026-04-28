@@ -1,0 +1,309 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#0a0a0a;--carbon:#111;--steel:#1a1a1a;--ridge:#c8a96e;--ridge-light:#e0c990;
+  --smoke:#2a2a2a;--muted:#6b6b6b;--border:#2a2a2a;--txt:#f0f0f0;--sub:#9a9a9a;
+}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--black);color:var(--txt);font-size:13px;}
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@900&family=DM+Sans:wght@300;400;500&display=swap');
+.bc{font-family:'Barlow Condensed',system-ui,sans-serif;font-weight:900;}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--border);background:rgba(10,10,10,.97);}
+.logo{font-size:16px;letter-spacing:3px;color:var(--txt);}
+.logo span{color:var(--ridge);}
+.nav-links{display:flex;gap:20px;}
+.nav-link{font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--sub);}
+.nav-cta{background:var(--ridge);color:var(--black);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:56px 24px 48px;align-items:center;}
+.hero-eye{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--ridge);margin-bottom:12px;}
+.hero-title{font-size:54px;line-height:.9;text-transform:uppercase;color:var(--txt);margin-bottom:16px;}
+.hero-title em{color:var(--ridge);font-style:normal;}
+.hero-body{font-size:13px;line-height:1.7;color:var(--sub);margin-bottom:20px;}
+.hero-actions{display:flex;gap:10px;align-items:center;}
+.btn-p{background:var(--ridge);color:var(--black);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:11px 22px;border:none;cursor:pointer;}
+.btn-g{background:transparent;color:var(--sub);font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:11px 16px;border:1px solid var(--border);cursor:pointer;}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.stat{background:var(--steel);padding:20px;text-align:center;}
+.stat-n{font-size:38px;color:var(--txt);}
+.stat-n span{font-size:16px;color:var(--sub);}
+.stat-l{font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+.stat-s{font-size:11px;color:var(--sub);margin-top:3px;}
+.divider{height:1px;background:var(--border);}
+.sec{padding:48px 24px;max-width:100%;}
+.sec-eye{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--ridge);margin-bottom:10px;}
+.sec-title{font-size:34px;text-transform:uppercase;line-height:1;margin-bottom:32px;}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.how-item{background:var(--steel);padding:28px 22px;}
+.how-num{font-size:52px;color:rgba(200,169,110,.12);line-height:1;margin-bottom:12px;}
+.how-title{font-size:18px;font-weight:700;text-transform:uppercase;margin-bottom:8px;}
+.how-body{font-size:12px;color:var(--sub);line-height:1.6;}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);}
+.tier{background:var(--steel);padding:22px 16px;}
+.tier.feat{background:#141414;border-top:2px solid var(--ridge);}
+.tier-badge{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ridge);background:rgba(200,169,110,.1);padding:3px 8px;display:inline-block;margin-bottom:12px;}
+.tier-name{font-size:24px;text-transform:uppercase;margin-bottom:2px;}
+.tier-req{font-size:11px;color:var(--muted);margin-bottom:14px;}
+.tier-commission{font-size:40px;color:var(--txt);line-height:1;}
+.tier-commission span{font-size:18px;color:var(--sub);}
+.tier-perks{list-style:none;margin-top:16px;border-top:1px solid var(--border);padding-top:14px;}
+.tier-perks li{font-size:11px;color:var(--sub);padding:4px 0;display:flex;align-items:flex-start;gap:6px;line-height:1.4;}
+.tier-perks li::before{content:'';width:4px;height:4px;background:var(--border);border-radius:50%;flex-shrink:0;margin-top:5px;}
+.tier-perks li.on{color:var(--txt);}
+.tier-perks li.on::before{background:var(--ridge);}
+.calc-wrap{background:var(--steel);border:1px solid var(--border);padding:32px 28px;}
+.calc-row{display:flex;align-items:center;gap:16px;margin-bottom:16px;}
+.calc-label{font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--sub);min-width:120px;}
+.calc-slider{flex:1;-webkit-appearance:none;height:2px;background:var(--border);outline:none;cursor:pointer;}
+.calc-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--ridge);cursor:pointer;border-radius:0;}
+.calc-val{font-size:18px;font-weight:700;min-width:60px;text-align:right;color:var(--txt);}
+.calc-result{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);margin-top:24px;}
+.calc-metric{background:#0d0d0d;padding:20px;text-align:center;}
+.calc-metric-val{font-size:30px;color:var(--ridge);}
+.calc-metric-label{font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);}
+.benefit{background:var(--carbon);padding:24px 18px;text-align:center;}
+.benefit-icon{font-size:20px;margin-bottom:10px;}
+.benefit-title{font-size:12px;font-weight:600;margin-bottom:6px;}
+.benefit-body{font-size:11px;color:var(--sub);line-height:1.5;}
+.cta-banner{background:var(--ridge);padding:48px 24px;text-align:center;}
+.cta-banner h2{font-size:44px;text-transform:uppercase;color:var(--black);margin-bottom:10px;line-height:1;}
+.cta-banner p{font-size:14px;color:rgba(0,0,0,.6);margin-bottom:24px;}
+.cta-dark{background:var(--black);color:var(--txt);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px 32px;border:none;cursor:pointer;}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;align-items:center;background:var(--carbon);}
+.footer-text{font-size:11px;color:var(--muted);}
+.footer-links{display:flex;gap:20px;}
+.footer-link{font-size:10px;color:var(--muted);}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Ridge Creators Affiliate Program landing page</h2>
+
+<nav>
+  <div class="logo bc">RIDGE <span>·</span> CREATORS</div>
+  <div class="nav-links">
+    <span class="nav-link">How it works</span>
+    <span class="nav-link">Tiers</span>
+    <span class="nav-link">Earnings</span>
+    <span class="nav-link">FAQ</span>
+  </div>
+  <div class="nav-cta bc">Apply now</div>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="hero-eye">The Ridge Affiliate Program</div>
+    <h1 class="hero-title bc">BUILT FOR<br>CREATORS<br>WHO <em>CONVERT.</em></h1>
+    <p class="hero-body">No generic creator program. Ridge rewards performance. Top commissions, free product, dedicated support — and a clear path from open affiliate to VIP partner.</p>
+    <div class="hero-actions">
+      <button class="btn-p bc">Apply for free</button>
+      <button class="btn-g">See the tiers ↓</button>
+    </div>
+  </div>
+  <div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-n bc">20<span>%</span></div>
+        <div class="stat-l">VIP commission</div>
+        <div class="stat-s">Up to 20% per sale</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n bc">$95<span>+</span></div>
+        <div class="stat-l">Avg order value</div>
+        <div class="stat-s">Premium everyday carry</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n bc">100<span>k</span></div>
+        <div class="stat-l">Creator community</div>
+        <div class="stat-s">Active affiliates</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n bc">30<span>d</span></div>
+        <div class="stat-l">Cookie window</div>
+        <div class="stat-s">30-day attribution</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-eye">How it works</div>
+  <div class="sec-title bc">SIMPLE PROCESS.<br>REAL PAYOUTS.</div>
+  <div class="how-grid">
+    <div class="how-item">
+      <div class="how-num bc">01</div>
+      <div class="how-title bc">Apply in 2 minutes</div>
+      <div class="how-body">Fill out a quick profile. No minimum follower count required. We look at content quality, niche fit, and engagement — not vanity metrics.</div>
+    </div>
+    <div class="how-item">
+      <div class="how-num bc">02</div>
+      <div class="how-title bc">Get your link + brief</div>
+      <div class="how-body">Instantly receive your unique tracking link and a conversion-focused creator brief with hooks, product angles, and proven content formats.</div>
+    </div>
+    <div class="how-item">
+      <div class="how-num bc">03</div>
+      <div class="how-title bc">Post and get paid</div>
+      <div class="how-body">Post on TikTok, Instagram, YouTube Shorts — anywhere. Earn commission on every sale. Payouts processed monthly with transparent tracking.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-eye">Program tiers</div>
+  <div class="sec-title bc">EARN MORE AS<br>YOU GROW.</div>
+  <div class="tiers">
+    <div class="tier">
+      <div class="tier-badge">Tier 01</div>
+      <div class="tier-name bc">Open</div>
+      <div class="tier-req">Any follower count</div>
+      <div class="tier-commission bc">10<span>%</span></div>
+      <ul class="tier-perks">
+        <li class="on">Custom affiliate link</li>
+        <li class="on">10% base commission</li>
+        <li class="on">Monthly contest eligibility</li>
+        <li>Free product seeding</li>
+        <li>Dedicated creator brief</li>
+        <li>Discord community access</li>
+      </ul>
+    </div>
+    <div class="tier feat">
+      <div class="tier-badge">Tier 02 — Most common</div>
+      <div class="tier-name bc">Select</div>
+      <div class="tier-req">First 5 sales milestone</div>
+      <div class="tier-commission bc">13<span>%</span></div>
+      <ul class="tier-perks">
+        <li class="on">Custom affiliate link</li>
+        <li class="on">13% commission rate</li>
+        <li class="on">Monthly contest eligibility</li>
+        <li class="on">Free product seeding</li>
+        <li class="on">Dedicated creator brief</li>
+        <li class="on">Discord community access</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier-badge">Tier 03</div>
+      <div class="tier-name bc">Core</div>
+      <div class="tier-req">$1,000 GMV / month</div>
+      <div class="tier-commission bc">16<span>%</span></div>
+      <ul class="tier-perks">
+        <li class="on">Custom affiliate link</li>
+        <li class="on">16% commission rate</li>
+        <li class="on">Monthly contest + bonuses</li>
+        <li class="on">Priority product seeding</li>
+        <li class="on">1:1 brief sessions</li>
+        <li class="on">Discord community access</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier-badge">Tier 04</div>
+      <div class="tier-name bc">VIP</div>
+      <div class="tier-req">$5,000 GMV / month</div>
+      <div class="tier-commission bc">20<span>%</span></div>
+      <ul class="tier-perks">
+        <li class="on">Custom affiliate link</li>
+        <li class="on">20% commission rate</li>
+        <li class="on">Monthly contest + bonuses</li>
+        <li class="on">VIP product drops + gifting</li>
+        <li class="on">Dedicated account manager</li>
+        <li class="on">Discord VIP channel</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-eye">Earnings calculator</div>
+  <div class="sec-title bc">WHAT COULD<br>YOU EARN?</div>
+  <div class="calc-wrap">
+    <div class="calc-row">
+      <span class="calc-label">Monthly views</span>
+      <input class="calc-slider" type="range" min="10000" max="2000000" step="10000" value="200000" id="sl-views" oninput="updateCalc()">
+      <span class="calc-val bc" id="lbl-views">200k</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Click-through rate</span>
+      <input class="calc-slider" type="range" min="0.5" max="5" step="0.1" value="2" id="sl-ctr" oninput="updateCalc()">
+      <span class="calc-val bc" id="lbl-ctr">2.0%</span>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Conversion rate</span>
+      <input class="calc-slider" type="range" min="0.5" max="8" step="0.1" value="3" id="sl-cvr" oninput="updateCalc()">
+      <span class="calc-val bc" id="lbl-cvr">3.0%</span>
+    </div>
+    <div class="calc-result">
+      <div class="calc-metric">
+        <div class="calc-metric-val bc" id="calc-sales">120</div>
+        <div class="calc-metric-label">Est. sales / month</div>
+      </div>
+      <div class="calc-metric">
+        <div class="calc-metric-val bc" id="calc-earn">$1,140</div>
+        <div class="calc-metric-label">Open tier earnings</div>
+      </div>
+      <div class="calc-metric">
+        <div class="calc-metric-val bc" id="calc-vip">$2,280</div>
+        <div class="calc-metric-label">VIP tier earnings</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="benefits">
+  <div class="benefit">
+    <div class="benefit-icon">📦</div>
+    <div class="benefit-title">Free product seeding</div>
+    <div class="benefit-body">Select and Core+ creators get free Ridge products to review and keep — no strings attached.</div>
+  </div>
+  <div class="benefit">
+    <div class="benefit-icon">📊</div>
+    <div class="benefit-title">Real-time dashboard</div>
+    <div class="benefit-body">Track clicks, conversions, and earnings from a single creator dashboard — always live.</div>
+  </div>
+  <div class="benefit">
+    <div class="benefit-icon">💬</div>
+    <div class="benefit-title">Discord community</div>
+    <div class="benefit-body">Weekly calls, trending hooks, contest updates, and a direct line to the Ridge team.</div>
+  </div>
+  <div class="benefit">
+    <div class="benefit-icon">🎯</div>
+    <div class="benefit-title">Creator briefs</div>
+    <div class="benefit-body">Proven angles, hooks, and scripts — built to drive conversions, not just views.</div>
+  </div>
+</div>
+
+<div class="cta-banner">
+  <h2 class="bc">Ready to get started?</h2>
+  <p>No minimum follower count. Apply in 2 minutes and get your affiliate link instantly.</p>
+  <button class="cta-dark bc">Apply for free →</button>
+</div>
+
+<footer>
+  <div class="footer-text">© 2025 Ridge. All rights reserved.</div>
+  <div class="footer-links">
+    <span class="footer-link">Terms</span>
+    <span class="footer-link">Privacy</span>
+    <span class="footer-link">Support</span>
+    <span class="footer-link">ridge.com</span>
+  </div>
+</footer>
+
+<script>
+function updateCalc(){
+  var views=parseInt(document.getElementById('sl-views').value);
+  var ctr=parseFloat(document.getElementById('sl-ctr').value);
+  var cvr=parseFloat(document.getElementById('sl-cvr').value);
+  document.getElementById('lbl-views').textContent=views>=1000000?(views/1000000).toFixed(1)+'M':Math.round(views/1000)+'k';
+  document.getElementById('lbl-ctr').textContent=ctr.toFixed(1)+'%';
+  document.getElementById('lbl-cvr').textContent=cvr.toFixed(1)+'%';
+  var sales=Math.round(views*(ctr/100)*(cvr/100));
+  document.getElementById('calc-sales').textContent=sales.toLocaleString();
+  document.getElementById('calc-earn').textContent='$'+Math.round(sales*95*0.10).toLocaleString();
+  document.getElementById('calc-vip').textContent='$'+Math.round(sales*95*0.20).toLocaleString();
+}
+updateCalc();
+</script>
